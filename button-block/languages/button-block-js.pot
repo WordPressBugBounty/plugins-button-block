@@ -4,6 +4,30 @@ msgstr ""
 "X-Generator: babel-plugin-makepot\n"
 
 #: build/index.js:1
+msgid "Dismiss BFCM offer"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: build/index.js:1
+msgid "Save 45%"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upgrade to %s Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/index.js:1
 #. 1: Number of demos, 2: Demo category name.
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
@@ -572,10 +596,6 @@ msgid "Saving…"
 msgstr ""
 
 #: build/index.js:1
-msgid "Dismiss"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
@@ -761,10 +781,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "View Demos"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
@@ -2055,6 +2071,72 @@ msgid "Demos"
 msgstr ""
 
 #: build/index.js:1
+msgid "Configure Button Action"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Configure what happens when a user clicks the button. Set the link URL, "
+"choose whether it opens a popup (Pro), triggers a file download (Pro), or "
+"set custom rel attributes and referrer policies."
+msgstr ""
+
+#: build/index.js:1
+msgid "Style & Publish"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Use the design controls to customize hover states, custom shadows, and "
+"animations. When satisfied, publish or update the page."
+msgstr ""
+
+#: build/index.js:1
+msgid "ShortCode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open Button Block Generator"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Go to <strong>Button Block &rsaquo; Add New</strong> (or the Button Block "
+"CPT list) in your WordPress admin menu to create a reusable button."
+msgstr ""
+
+#: build/index.js:1
+msgid "Black Friday Sale: Upgrade to Button Block Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure the Block"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"In the editor, design and customize your button using the block options in "
+"the sidebar. Give it a title for easy reference and publish it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"After publishing, go to the <strong>Button Block</strong> list table. You "
+"will see a <strong>ShortCode</strong> column displaying <code>[btn_block "
+"id=POST_ID]</code>. Click it to copy to your clipboard."
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup "
+"triggers, password & email protection, email lead collection, and more."
+msgstr ""
+
+#: build/index.js:1
 msgid "Paste Anywhere"
 msgstr ""
 
@@ -2066,10 +2148,6 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "Go to <strong>Button Block &rsaquo; Add New</strong>, design your button, "
 "and publish it. Copy the shortcode <code>[btn_block id=YOUR_ID]</code> from "
@@ -2077,10 +2155,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid ""
-"Get multi-functional buttons. The Button Block plugin comes up with many "
-"useful styling options that make you happy to build responsive, "
-"interactive, stylish buttons in a few clicks."
+msgid "Popup Content (Video, Audio & Docs)"
 msgstr ""
 
 #: build/index.js:1
@@ -2105,6 +2180,10 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid "Password & Email Protection"
+msgstr ""
+
+#: build/index.js:1
 msgid "Theme / PHP"
 msgstr ""
 
@@ -2117,6 +2196,10 @@ msgid ""
 "Go to <strong>Button Block &rsaquo; Add New</strong>, customize your "
 "button, and copy the shortcode <code>[btn_block id=YOUR_ID]</code> from the "
 "post list."
+msgstr ""
+
+#: build/index.js:1
+msgid "Email Lead Generation"
 msgstr ""
 
 #: build/index.js:1
@@ -2136,6 +2219,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Render via do_shortcode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom Download File Name"
 msgstr ""
 
 #: build/index.js:1
@@ -2218,6 +2305,17 @@ msgid "Plugin settings"
 msgstr ""
 
 #: build/index.js:1
+msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Get multi-functional buttons. The Button Block plugin comes up with many "
+"useful styling options that make you happy to build responsive, "
+"interactive, stylish buttons in a few clicks."
+msgstr ""
+
+#: build/index.js:1
 msgid "Start Now"
 msgstr ""
 
@@ -2253,62 +2351,6 @@ msgid ""
 "Use the block settings in the sidebar to style your button. You can choose "
 "layouts, customize alignment, add hover effects, set typography, adjust "
 "border-radius, background, and text colors."
-msgstr ""
-
-#: build/index.js:1
-msgid "Configure Button Action"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Configure what happens when a user clicks the button. Set the link URL, "
-"choose whether it opens a popup (Pro), triggers a file download (Pro), or "
-"set custom rel attributes and referrer policies."
-msgstr ""
-
-#: build/index.js:1
-msgid "Style & Publish"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Use the design controls to customize hover states, custom shadows, and "
-"animations. When satisfied, publish or update the page."
-msgstr ""
-
-#: build/index.js:1
-msgid "ShortCode"
-msgstr ""
-
-#: build/index.js:1
-msgid "Open Button Block Generator"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Go to <strong>Button Block &rsaquo; Add New</strong> (or the Button Block "
-"CPT list) in your WordPress admin menu to create a reusable button."
-msgstr ""
-
-#: build/index.js:1
-msgid "Configure the Block"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"In the editor, design and customize your button using the block options in "
-"the sidebar. Give it a title for easy reference and publish it."
-msgstr ""
-
-#: build/index.js:1
-msgid "Copy the Shortcode"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"After publishing, go to the <strong>Button Block</strong> list table. You "
-"will see a <strong>ShortCode</strong> column displaying <code>[btn_block "
-"id=POST_ID]</code>. Click it to copy to your clipboard."
 msgstr ""
 
 #: build/index.js:1

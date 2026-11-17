@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Button Block
  * Description: Implement multi-functional button
- * Version: 1.2.8
+ * Version: 1.2.9
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3
@@ -19,7 +19,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 if ( function_exists( 'btnb_fs' ) ) {
 	btnb_fs()->set_basename( true, __FILE__ );
 }else{
-	define( 'BTNB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.8' );
+	define( 'BTNB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.9' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BTNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'BTNB_HAS_PRO', false );
@@ -51,6 +51,7 @@ if ( function_exists( 'btnb_fs' ) ) {
 				add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
 
 				add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
+				add_action( 'wp_ajax_btn_dismiss_bfcm_banner', [$this, 'ajaxDismissBFCM'] );
 				add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
 				add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
 			}
@@ -92,6 +93,66 @@ if ( function_exists( 'btnb_fs' ) ) {
 			}
 
 			/**
+			 * Checks whether the current user has dismissed the BFCM promotion in btn_options.
+			 *
+			 * @param int $user_id
+			 * @return bool
+			 */
+			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
+				if ( ! $user_id ) {
+					$user_id = get_current_user_id();
+				}
+				if ( ! $user_id ) {
+					return false;
+				}
+				$options   = get_option( BTNB_OPTIONS_KEY, [] );
+				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
+					? $options['bfcm_2026_dismissed']
+					: [];
+				return in_array( (int) $user_id, array_map( 'intval', $dismissed ), true );
+			}
+
+			/**
+			 * Records the user dismissal inside the btn_options array in wp_options.
+			 *
+			 * @param int $user_id
+			 * @return bool
+			 */
+			public static function dismissBFCMPromotion( $user_id = 0 ) {
+				if ( ! $user_id ) {
+					$user_id = get_current_user_id();
+				}
+				if ( ! $user_id ) {
+					return false;
+				}
+				$options = get_option( BTNB_OPTIONS_KEY, [] );
+				if ( ! is_array( $options ) ) {
+					$options = [];
+				}
+				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
+					? array_map( 'intval', $options['bfcm_2026_dismissed'] )
+					: [];
+				$user_id = (int) $user_id;
+				if ( ! in_array( $user_id, $dismissed, true ) ) {
+					$dismissed[] = $user_id;
+					$options['bfcm_2026_dismissed'] = array_values( array_unique( $dismissed ) );
+					update_option( BTNB_OPTIONS_KEY, $options );
+				}
+				return true;
+			}
+
+			/**
+			 * Handles AJAX request to dismiss the BFCM promotional banner.
+			 *
+			 * @return void
+			 */
+			public function ajaxDismissBFCM() {
+				check_ajax_referer( 'btn_dismiss_bfcm', 'nonce' );
+				self::dismissBFCMPromotion();
+				wp_send_json_success();
+			}
+
+			/**
 			 * Adds custom action links to the plugin entry on the Plugins page.
 			 *
 			 * @param array		$links	The existing action links.
@@ -103,6 +164,19 @@ if ( function_exists( 'btnb_fs' ) ) {
 					$helpDemosLink = admin_url( 'true' !== get_option( 'button_block_option', '' ) ? 'edit.php?post_type=button-block&page=button-block#/welcome' : 'tools.php?page=button-block#/welcome' );
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'button-block' ) );
+
+					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
+					$isPremium = function_exists( 'btnb_fs' ) && btnb_fs()->can_use_premium_code();
+
+					if ( ! $isExpired && ! $isPremium ) {
+						$bfcmUrl = 'https://bplugins.com/products/button-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+						$links['bfcm-deal'] = sprintf(
+							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+							esc_url( $bfcmUrl ),
+							'color: #dc2626; font-weight: 700;',
+							__( 'Upgrade to Pro & Save 45% This BFCM!', 'button-block' )
+						);
+					}
 				}
 	
 				return $links;
@@ -176,7 +250,13 @@ if ( function_exists( 'btnb_fs' ) ) {
 					id='btnDashboard'
 					data-info='<?php echo esc_attr( wp_json_encode( [
 						'version' => BTNB_VERSION,
+						'isPremium' => function_exists( 'btnb_fs' ) && btnb_fs()->can_use_premium_code(),
+						'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
+						'dismissNonce' => wp_create_nonce( 'btn_dismiss_bfcm' ),
 						'adminUrl' => admin_url(),
+						'currentUser' => [
+							'name' => wp_get_current_user()->display_name,
+						],
 						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( __( 'Button Block', 'button-block' ) ) . '&content=' . rawurlencode( '<!-- wp:btn/button /-->' ) . '&nonce=' . wp_create_nonce( 'btnCreatePage' ) ),
 						'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
 						'deleteDataOnUninstall' => (bool) \BTNB\Options::getOptions()['delete_data_on_uninstall'],

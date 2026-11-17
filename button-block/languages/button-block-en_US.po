@@ -2,17 +2,49 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Button Block 1.2.8\n"
+"Project-Id-Version: Button Block 1.2.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/button-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T11:05:49+00:00\n"
+"POT-Creation-Date: 2026-11-16T13:14:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: button-block\n"
+
+#: build/index.js:1
+#: includes/admin/CPT.php:316
+msgid "Dismiss BFCM offer"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:316
+#: build/admin/dashboard.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:281
+#: build/admin/dashboard.js:1
+msgid "Save 45%"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:313
+#: build/admin/dashboard.js:1
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upgrade to %s Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr ""
 
 #. 1: Number of demos, 2: Demo category name.
 #: build/index.js:1
@@ -704,11 +736,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Dismiss"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
@@ -920,11 +947,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "View Demos"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
@@ -1463,7 +1485,7 @@ msgid "Insert"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:195
+#: includes/admin/CPT.php:196
 msgid "Duplicate"
 msgstr ""
 
@@ -1769,7 +1791,7 @@ msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:167
+#: includes/admin/CPT.php:168
 #: build/admin/post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
@@ -2235,6 +2257,74 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Configure Button Action"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Configure what happens when a user clicks the button. Set the link URL, choose whether it opens a popup (Pro), triggers a file download (Pro), or set custom rel attributes and referrer policies."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Style & Publish"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Use the design controls to customize hover states, custom shadows, and animations. When satisfied, publish or update the page."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:152
+#: build/admin/dashboard.js:1
+msgid "ShortCode"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Open Button Block Generator"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Go to <strong>Button Block &rsaquo; Add New</strong> (or the Button Block CPT list) in your WordPress admin menu to create a reusable button."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:280
+#: build/admin/dashboard.js:1
+msgid "Black Friday Sale: Upgrade to Button Block Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Configure the Block"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "In the editor, design and customize your button using the block options in the sidebar. Give it a title for easy reference and publish it."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "After publishing, go to the <strong>Button Block</strong> list table. You will see a <strong>ShortCode</strong> column displaying <code>[btn_block id=POST_ID]</code>. Click it to copy to your clipboard."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:283
+#: build/admin/dashboard.js:1
+msgid "Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Paste Anywhere"
 msgstr ""
 
@@ -2245,17 +2335,13 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Go to <strong>Button Block &rsaquo; Add New</strong>, design your button, and publish it. Copy the shortcode <code>[btn_block id=YOUR_ID]</code> from the list table."
 msgstr ""
 
 #: build/index.js:1
+#: includes/admin/CPT.php:289
 #: build/admin/dashboard.js:1
-msgid "Get multi-functional buttons. The Button Block plugin comes up with many useful styling options that make you happy to build responsive, interactive, stylish buttons in a few clicks."
+msgid "Popup Content (Video, Audio & Docs)"
 msgstr ""
 
 #: build/index.js:1
@@ -2279,6 +2365,12 @@ msgid "Paste your shortcode (e.g. <code>[btn_block id=123]</code>) into the Shor
 msgstr ""
 
 #: build/index.js:1
+#: includes/admin/CPT.php:295
+#: build/admin/dashboard.js:1
+msgid "Password & Email Protection"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Theme / PHP"
 msgstr ""
@@ -2291,6 +2383,12 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Go to <strong>Button Block &rsaquo; Add New</strong>, customize your button, and copy the shortcode <code>[btn_block id=YOUR_ID]</code> from the post list."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:301
+#: build/admin/dashboard.js:1
+msgid "Email Lead Generation"
 msgstr ""
 
 #: build/index.js:1
@@ -2311,6 +2409,12 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Render via do_shortcode"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:307
+#: build/admin/dashboard.js:1
+msgid "Custom Download File Name"
 msgstr ""
 
 #: build/index.js:1
@@ -2410,6 +2514,16 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Get multi-functional buttons. The Button Block plugin comes up with many useful styling options that make you happy to build responsive, interactive, stylish buttons in a few clicks."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Start Now"
 msgstr ""
 
@@ -2446,62 +2560,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Use the block settings in the sidebar to style your button. You can choose layouts, customize alignment, add hover effects, set typography, adjust border-radius, background, and text colors."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Configure Button Action"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Configure what happens when a user clicks the button. Set the link URL, choose whether it opens a popup (Pro), triggers a file download (Pro), or set custom rel attributes and referrer policies."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Style & Publish"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Use the design controls to customize hover states, custom shadows, and animations. When satisfied, publish or update the page."
-msgstr ""
-
-#: build/index.js:1
-#: includes/admin/CPT.php:151
-#: build/admin/dashboard.js:1
-msgid "ShortCode"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Open Button Block Generator"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Go to <strong>Button Block &rsaquo; Add New</strong> (or the Button Block CPT list) in your WordPress admin menu to create a reusable button."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Configure the Block"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "In the editor, design and customize your button using the block options in the sidebar. Give it a title for easy reference and publish it."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Copy the Shortcode"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "After publishing, go to the <strong>Button Block</strong> list table. You will see a <strong>ShortCode</strong> column displaying <code>[btn_block id=POST_ID]</code>. Click it to copy to your clipboard."
 msgstr ""
 
 #: build/index.js:1
@@ -2646,10 +2704,10 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: index.php
-#: includes/admin/CPT.php:54
 #: includes/admin/CPT.php:55
+#: includes/admin/CPT.php:56
 #: includes/admin/SubMenu.php:31
-#: index.php:180
+#: index.php:260
 msgid "Button Block"
 msgstr ""
 
@@ -2681,61 +2739,61 @@ msgid "Help & Demos - Button Block"
 msgstr ""
 
 #: includes/admin/AdminMenu.php:77
-#: index.php:105
+#: index.php:166
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/admin/CPT.php:56
+#: includes/admin/CPT.php:57
 msgid "Add New"
 msgstr ""
 
-#: includes/admin/CPT.php:57
+#: includes/admin/CPT.php:58
 msgid "Add New Button"
 msgstr ""
 
-#: includes/admin/CPT.php:58
+#: includes/admin/CPT.php:59
 msgid "Edit Button"
 msgstr ""
 
-#: includes/admin/CPT.php:59
+#: includes/admin/CPT.php:60
 msgid "New Button"
 msgstr ""
 
-#: includes/admin/CPT.php:60
+#: includes/admin/CPT.php:61
 msgid "View Button"
 msgstr ""
 
-#: includes/admin/CPT.php:61
+#: includes/admin/CPT.php:62
 msgid "Search Button"
 msgstr ""
 
-#: includes/admin/CPT.php:62
+#: includes/admin/CPT.php:63
 msgid "Sorry, we couldn't find any item you are looking for."
 msgstr ""
 
-#: includes/admin/CPT.php:152
+#: includes/admin/CPT.php:153
 msgid "Date"
 msgstr ""
 
-#: includes/admin/CPT.php:215
+#: includes/admin/CPT.php:216
 msgid "Invalid request."
 msgstr ""
 
-#: includes/admin/CPT.php:219
+#: includes/admin/CPT.php:220
 #: includes/Options.php:57
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/CPT.php:226
+#: includes/admin/CPT.php:227
 msgid "Invalid post ID"
 msgstr ""
 
-#: includes/admin/CPT.php:230
+#: includes/admin/CPT.php:231
 msgid "You do not have permission to duplicate this post."
 msgstr ""
 
 #. translators: %s: Title of the post being duplicated.
-#: includes/admin/CPT.php:235
+#: includes/admin/CPT.php:236
 #, php-format
 msgid "%s (copy)"
 msgstr ""
@@ -2750,6 +2808,10 @@ msgstr ""
 
 #: includes/Options.php:68
 msgid "Plugin data will be preserved when uninstalled."
+msgstr ""
+
+#: index.php:177
+msgid "Upgrade to Pro & Save 45% This BFCM!"
 msgstr ""
 
 #: build/block.json
