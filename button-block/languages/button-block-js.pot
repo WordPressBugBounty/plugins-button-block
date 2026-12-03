@@ -28,6 +28,327 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
+msgid "Monthly"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yearly"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lifetime"
+msgstr ""
+
+#: build/index.js:1
+msgid "per month"
+msgstr ""
+
+#: build/index.js:1
+msgid "per year"
+msgstr ""
+
+#: build/index.js:1
+msgid "one time"
+msgstr ""
+
+#: build/index.js:1
+msgid "Billed monthly"
+msgstr ""
+
+#: build/index.js:1
+msgid "Billed yearly"
+msgstr ""
+
+#: build/index.js:1
+msgid "One time payment"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Plugin name.
+msgid "%s Pro"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "%d%% OFF"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "Up to %d%% off"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "%d%% off"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "Up to %d%% Off"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "%d%% Off"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"You are on the free version. Upgrade at our lowest price of the year and "
+"unlock every Pro feature."
+msgstr ""
+
+#: build/index.js:1
+msgid "Every Pro plan"
+msgstr ""
+
+#: build/index.js:1
+#. 1: Lifetime discount percentage, 2: Discount percentage on the other billing cycles.
+msgid "%1$d%% off lifetime, %2$d%% off yearly and monthly"
+msgstr ""
+
+#: build/index.js:1
+msgid "Coupon code"
+msgstr ""
+
+#: build/index.js:1
+msgid "Applied automatically at checkout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Works on every bPlugins plugin"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Last day of the sale.
+msgid "Ends %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Our biggest discount of the year"
+msgstr ""
+
+#: build/index.js:1
+msgid "Days"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mins"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secs"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help & Demos"
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "This sale has ended"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"The discount is no longer available, but you can still upgrade at the "
+"regular price."
+msgstr ""
+
+#: build/index.js:1
+msgid "View Pricing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Claim My Deal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Compare Plans"
+msgstr ""
+
+#: build/index.js:1
+msgid "Save up to"
+msgstr ""
+
+#: build/index.js:1
+msgid "Save"
+msgstr ""
+
+#: build/index.js:1
+msgid "off"
+msgstr ""
+
+#: build/index.js:1
+msgid "Live Now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Best Value Deal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Included"
+msgstr ""
+
+#: build/index.js:1
+msgid "Regular price"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Discount percentage.
+msgid "%d%% Savings"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Amount saved.
+msgid "You save $%s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Limited time offer"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Last day of the sale.
+msgid "Sale ends %s"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Plan name, e.g. Unlimited Sites.
+msgid "Get Pro for %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Deal ends in"
+msgstr ""
+
+#: build/index.js:1
+#. 1: Days, 2: Hours, 3: Minutes left.
+msgid "%1$dd %2$dh %3$dm"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secure checkout by Freemius"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Plugin name with Pro.
+msgid "What You Unlock with %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Your site runs on the free version today. Here is what Pro adds."
+msgstr ""
+
+#: build/index.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+msgid "Free"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "No"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide the features Free already has"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Number of features in the free version.
+msgid "Show %d feature Free already has"
+msgid_plural "Show %d features Free already has"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#. %s: Plugin name with Pro.
+msgid "Sale Prices on Every %s Plan"
+msgstr ""
+
+#: build/index.js:1
+msgid "Same Pro features on every plan. Choose how many sites you need."
+msgstr ""
+
+#: build/index.js:1
+msgid "Billing cycle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/index.js:1
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#: build/index.js:1
+msgid "Prices could not be loaded right now."
+msgstr ""
+
+#: build/index.js:1
+msgid "View Sale Prices"
+msgstr ""
+
+#: build/index.js:1
+msgid "Best Value"
+msgstr ""
+
+#: build/index.js:1
+#. %d: Number of sites.
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+msgid "Buy Now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Not sure which plan fits?"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask our support team"
+msgstr ""
+
+#: build/index.js:1
+msgid "For agencies and client work"
+msgstr ""
+
+#: build/index.js:1
+msgid "For a single website"
+msgstr ""
+
+#: build/index.js:1
+msgid "For freelancers and small teams"
+msgstr ""
+
+#: build/index.js:1
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/index.js:1
 #. 1: Number of demos, 2: Demo category name.
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
@@ -195,18 +516,6 @@ msgid "Clear filter"
 msgstr ""
 
 #: build/index.js:1
-msgid "Feature"
-msgstr ""
-
-#: build/index.js:1
-msgid "Free"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pro"
-msgstr ""
-
-#: build/index.js:1
 msgid "No features match your search."
 msgstr ""
 
@@ -215,15 +524,7 @@ msgid "Pro only"
 msgstr ""
 
 #: build/index.js:1
-msgid "Included"
-msgstr ""
-
-#: build/index.js:1
 msgid "Not included"
-msgstr ""
-
-#: build/index.js:1
-msgid "Monthly"
 msgstr ""
 
 #: build/index.js:1
@@ -231,15 +532,7 @@ msgid "/mo · billed monthly"
 msgstr ""
 
 #: build/index.js:1
-msgid "Yearly"
-msgstr ""
-
-#: build/index.js:1
 msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lifetime"
 msgstr ""
 
 #: build/index.js:1
@@ -473,19 +766,8 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Unlimited Sites"
-msgstr ""
-
-#: build/index.js:1
 msgid "Single Site"
 msgstr ""
-
-#: build/index.js:1
-#. %d: Number of sites.
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
 
 #: build/index.js:1
 msgid "For agencies & enterprise"
@@ -539,10 +821,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "/yr"
-msgstr ""
-
-#: build/index.js:1
-msgid "Loading the latest pricing…"
 msgstr ""
 
 #: build/index.js:1
@@ -753,7 +1031,7 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Have an idea that would make this plugin even better? Let us know — we love "
+"Have an idea that would make this plugin even better? Let us know, we love "
 "hearing from you."
 msgstr ""
 
@@ -767,7 +1045,7 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"We're a small team pouring our heart into this plugin — your honest review "
+"We're a small team pouring our heart into this plugin, your honest review "
 "keeps us going and helps others discover it. It only takes 30 seconds."
 msgstr ""
 
@@ -1061,6 +1339,22 @@ msgid "Reset"
 msgstr ""
 
 #: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
 msgid "Colors:"
 msgstr ""
 
@@ -1294,6 +1588,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Loading icons..."
+msgstr ""
+
+#: build/index.js:1
+msgid "No icons found matching your search."
 msgstr ""
 
 #: build/index.js:1
@@ -1574,10 +1872,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "If you are facing any issues, please contact us."
-msgstr ""
-
-#: build/index.js:1
-msgid "Get Support"
 msgstr ""
 
 #: build/index.js:1
@@ -2071,6 +2365,36 @@ msgid "Demos"
 msgstr ""
 
 #: build/index.js:1
+msgid "Add the Button Block"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Open the block editor on any post or page. Click the <strong>+</strong> "
+"icon in the top-left corner or type <strong>/Button Block</strong> to find "
+"and insert the Button Block."
+msgstr ""
+
+#: build/index.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize Style"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Use the block settings in the sidebar to style your button. You can choose "
+"layouts, customize alignment, add hover effects, set typography, adjust "
+"border-radius, background, and text colors."
+msgstr ""
+
+#: build/index.js:1
+msgid "Black Friday Sale: Upgrade to Button Block Pro"
+msgstr ""
+
+#: build/index.js:1
 msgid "Configure Button Action"
 msgstr ""
 
@@ -2092,6 +2416,12 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid ""
+"Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup "
+"triggers, password & email protection, email lead collection, and more."
+msgstr ""
+
+#: build/index.js:1
 msgid "ShortCode"
 msgstr ""
 
@@ -2103,10 +2433,6 @@ msgstr ""
 msgid ""
 "Go to <strong>Button Block &rsaquo; Add New</strong> (or the Button Block "
 "CPT list) in your WordPress admin menu to create a reusable button."
-msgstr ""
-
-#: build/index.js:1
-msgid "Black Friday Sale: Upgrade to Button Block Pro"
 msgstr ""
 
 #: build/index.js:1
@@ -2131,9 +2457,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid ""
-"Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup "
-"triggers, password & email protection, email lead collection, and more."
+msgid "Popup Content (Video, Audio & Docs)"
 msgstr ""
 
 #: build/index.js:1
@@ -2148,6 +2472,10 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid "Password & Email Protection"
+msgstr ""
+
+#: build/index.js:1
 msgid ""
 "Go to <strong>Button Block &rsaquo; Add New</strong>, design your button, "
 "and publish it. Copy the shortcode <code>[btn_block id=YOUR_ID]</code> from "
@@ -2155,7 +2483,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Popup Content (Video, Audio & Docs)"
+msgid "Email Lead Generation"
 msgstr ""
 
 #: build/index.js:1
@@ -2180,7 +2508,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Password & Email Protection"
+msgid "Custom Download File Name"
 msgstr ""
 
 #: build/index.js:1
@@ -2196,10 +2524,6 @@ msgid ""
 "Go to <strong>Button Block &rsaquo; Add New</strong>, customize your "
 "button, and copy the shortcode <code>[btn_block id=YOUR_ID]</code> from the "
 "post list."
-msgstr ""
-
-#: build/index.js:1
-msgid "Email Lead Generation"
 msgstr ""
 
 #: build/index.js:1
@@ -2219,10 +2543,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Render via do_shortcode"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom Download File Name"
 msgstr ""
 
 #: build/index.js:1
@@ -2277,10 +2597,6 @@ msgid "Icon"
 msgstr ""
 
 #: build/index.js:1
-msgid "Customize"
-msgstr ""
-
-#: build/index.js:1
 msgid "Animations"
 msgstr ""
 
@@ -2293,7 +2609,7 @@ msgid "Buy Now ➜"
 msgstr ""
 
 #: build/index.js:1
-msgid "Best Value"
+msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
 msgstr ""
 
 #: build/index.js:1
@@ -2305,14 +2621,82 @@ msgid "Plugin settings"
 msgstr ""
 
 #: build/index.js:1
-msgid "Design Stylish, Interactive, and Multi-Functional Buttons"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "Get multi-functional buttons. The Button Block plugin comes up with many "
 "useful styling options that make you happy to build responsive, "
 "interactive, stylish buttons in a few clicks."
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"You are on the free version. Upgrade at our lowest price of the year and "
+"unlock popup content, password and email protection, email lead collection "
+"and more."
+msgstr ""
+
+#: build/index.js:1
+msgid "Popup on button click"
+msgstr ""
+
+#: build/index.js:1
+msgid "Images, audio, video, block content, documents or an iframe"
+msgstr ""
+
+#: build/index.js:1
+msgid "Password and email protection"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask for a login, a password or an email first"
+msgstr ""
+
+#: build/index.js:1
+msgid "Email lead collection"
+msgstr ""
+
+#: build/index.js:1
+msgid "Collect the emails visitors enter to unlock a button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom download file name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose the name a downloaded file is saved under"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tooltip positions"
+msgstr ""
+
+#: build/index.js:1
+msgid "Place the tooltip on any side of the button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide on devices"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show or hide the button on desktop, tablet or mobile"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Last day of the sale.
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/index.js:1
+#. %s: The discount, e.g. "45%" or "up to 60%".
+msgid "Save %s"
+msgstr ""
+
+#: build/index.js:1
+#. %s: The discount, e.g. "45%" or "up to 60%".
+msgid ""
+"Get %s off on Button Block Pro this Black Friday!<br />Unlock popup "
+"triggers, password & email protection, email lead collection, and more."
 msgstr ""
 
 #: build/index.js:1
@@ -2325,32 +2709,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Features"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add the Button Block"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Open the block editor on any post or page. Click the <strong>+</strong> "
-"icon in the top-left corner or type <strong>/Button Block</strong> to find "
-"and insert the Button Block."
-msgstr ""
-
-#: build/index.js:1
-msgid "Open Editor"
-msgstr ""
-
-#: build/index.js:1
-msgid "Customize Style"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Use the block settings in the sidebar to style your button. You can choose "
-"layouts, customize alignment, add hover effects, set typography, adjust "
-"border-radius, background, and text colors."
 msgstr ""
 
 #: build/index.js:1

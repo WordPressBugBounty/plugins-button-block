@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, multi-functional button, download button, link button, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -156,6 +156,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.2.10 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard, menu and notice updates.
+* **Improvement:** Fix minor issues.
 
 = 1.2.9 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.

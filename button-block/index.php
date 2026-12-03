@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Button Block
  * Description: Implement multi-functional button
- * Version: 1.2.9
+ * Version: 1.2.10
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3
@@ -19,7 +19,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 if ( function_exists( 'btnb_fs' ) ) {
 	btnb_fs()->set_basename( true, __FILE__ );
 }else{
-	define( 'BTNB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.9' );
+	define( 'BTNB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.10' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BTNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'BTNB_HAS_PRO', false );
@@ -30,6 +30,7 @@ if ( function_exists( 'btnb_fs' ) ) {
 	require_once BTNB_DIR_PATH . 'includes/admin/CPT.php';
 	require_once BTNB_DIR_PATH . 'includes/admin/AdminMenu.php';
 	require_once BTNB_DIR_PATH . 'includes/admin/SubMenu.php';
+	require_once BTNB_DIR_PATH . 'includes/admin/Deal.php';
 	require_once BTNB_DIR_PATH . 'includes/Options.php';
 	require_once BTNB_DIR_PATH . 'includes/Functions.php';
 
@@ -165,16 +166,16 @@ if ( function_exists( 'btnb_fs' ) ) {
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'button-block' ) );
 
-					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
-					$isPremium = function_exists( 'btnb_fs' ) && btnb_fs()->can_use_premium_code();
-
-					if ( ! $isExpired && ! $isPremium ) {
-						$bfcmUrl = 'https://bplugins.com/products/button-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+					if ( \BTNB\Admin\Deal::isActive() ) {
 						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-							esc_url( $bfcmUrl ),
+							'<a href="%s" style="%s">%s</a>',
+							esc_url( \BTNB\Admin\Deal::url() ),
 							'color: #dc2626; font-weight: 700;',
-							__( 'Upgrade to Pro & Save 45% This BFCM!', 'button-block' )
+							sprintf(
+								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+								__( 'Get Pro Now and Save %s in this BFCM!', 'button-block' ),
+								\BTNB\Admin\Deal::offText()
+							)
 						);
 					}
 				}
@@ -258,6 +259,9 @@ if ( function_exists( 'btnb_fs' ) ) {
 							'name' => wp_get_current_user()->display_name,
 						],
 						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( __( 'Button Block', 'button-block' ) ) . '&content=' . rawurlencode( '<!-- wp:btn/button /-->' ) . '&nonce=' . wp_create_nonce( 'btnCreatePage' ) ),
+						'dealEndTime' => \BTNB\Admin\Deal::endTime() * 1000,
+						'dealUrl' => \BTNB\Admin\Deal::url(),
+						'dealOffText' => \BTNB\Admin\Deal::offText(),
 						'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
 						'deleteDataOnUninstall' => (bool) \BTNB\Options::getOptions()['delete_data_on_uninstall'],
 						'uninstallNonce' => wp_create_nonce( 'btnSaveUninstallOption' )

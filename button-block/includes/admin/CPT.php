@@ -255,11 +255,8 @@ class CPT{
 			return;
 		}
 
-		if ( time() > strtotime( '2026-12-05 23:59:59' ) ) {
-			return;
-		}
-
-		if ( function_exists( 'btnb_fs' ) && btnb_fs()->can_use_premium_code() ) {
+		// Ends with the sale and hides on Pro sites, like every other promotion (Deal)
+		if ( ! Deal::isActive() ) {
 			return;
 		}
 
@@ -267,49 +264,58 @@ class CPT{
 			return;
 		}
 
-		$pricingUrl = 'https://bplugins.com/products/button-block/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
 		$nonce = wp_create_nonce( 'btn_dismiss_bfcm' );
 		?>
 		<div class="bPlBFCMBanner btn-cpt-bfcm-banner" id="btnBFCMBanner" data-nonce="<?php echo esc_attr( $nonce ); ?>" style="margin: 16px 20px 16px 0;">
-			<div class="bPlBFCMBrand" style="background: linear-gradient(135deg, #2563eb 0%, #1e1b4b 100%);">
+			<div class="bPlBFCMBrand" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-right: 1px solid #bfdbfe;">
 				<img src="https://ps.w.org/button-block/assets/icon-256x256.png" alt="BUTTON BLOCK" class="bPlBFCMBrandLogo" />
-				<span class="bPlBFCMBrandTitle">BUTTON BLOCK</span>
+				<span class="bPlBFCMBrandTitle" style="color: #1d4ed8;">BUTTON BLOCK</span>
 			</div>
 			<div class="bPlBFCMContent">
 				<div class="bPlBFCMHeadingRow">
 					<h3 class="bPlBFCMHeading"><?php esc_html_e( 'Black Friday Sale: Upgrade to Button Block Pro', 'button-block' ); ?></h3>
-					<span class="bPlBFCMBadge"><?php esc_html_e( 'Save 45%', 'button-block' ); ?></span>
+					<span class="bPlBFCMBadge">
+						<?php
+						/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+						echo esc_html( sprintf( __( 'Save %s', 'button-block' ), Deal::offText() ) );
+						?>
+					</span>
 				</div>
-				<p class="bPlBFCMDescription"><?php echo wp_kses( __( 'Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block' ), [ 'br' => [] ] ); ?></p>
+				<p class="bPlBFCMDescription">
+					<?php
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					echo wp_kses( sprintf( __( 'Get %s off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block' ), esc_html( Deal::offText() ) ), [ 'br' => [] ] );
+					?>
+				</p>
 				<ul class="bPlBFCMFeatures">
 					<li class="bPlBFCMFeatureItem">
 						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#111827"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
 						</span>
 						<span><?php esc_html_e( 'Popup Content (Video, Audio & Docs)', 'button-block' ); ?></span>
 					</li>
 					<li class="bPlBFCMFeatureItem">
 						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#111827"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
 						</span>
 						<span><?php esc_html_e( 'Password & Email Protection', 'button-block' ); ?></span>
 					</li>
 					<li class="bPlBFCMFeatureItem">
 						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#111827"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
 						</span>
 						<span><?php esc_html_e( 'Email Lead Generation', 'button-block' ); ?></span>
 					</li>
 					<li class="bPlBFCMFeatureItem">
 						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#111827"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
 						</span>
 						<span><?php esc_html_e( 'Custom Download File Name', 'button-block' ); ?></span>
 					</li>
 				</ul>
 			</div>
 			<div class="bPlBFCMActions">
-				<a href="<?php echo esc_url( $pricingUrl ); ?>" target="_blank" rel="noopener noreferrer" class="bPlBFCMCtaButton">
+				<a href="<?php echo esc_url( Deal::url() ); ?>" class="bPlBFCMCtaButton">
 					<?php esc_html_e( 'Unlock PRO Features →', 'button-block' ); ?>
 				</a>
 			</div>
