@@ -18,7 +18,6 @@ class CPT{
 	 */
 	public function __construct(){
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
-		add_action( 'admin_notices', [$this, 'renderBFCMBannerNotice'] );
 		add_action( 'init', [$this, 'onInit'] );
 		add_shortcode( 'btn_block', [$this, 'onAddShortcode'] );
 		add_filter( 'manage_button-block_posts_columns', [$this, 'manageBTNPostsColumns'], 10 );
@@ -35,7 +34,9 @@ class CPT{
 	 * @return void
 	 */
 	function adminEnqueueScripts( $hook ){
-		if( 'edit.php' === $hook || 'post.php' === $hook ){
+		// Only on the Button Block list and edit screens, not those of every post type
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if( ( 'edit.php' === $hook || 'post.php' === $hook || 'post-new.php' === $hook ) && $screen && $this->post_type === $screen->post_type ){
 			wp_enqueue_style( 'btn-admin-post', BTNB_DIR_URL . 'build/admin/post.css', [], BTNB_VERSION );
 			wp_enqueue_script( 'btn-admin-post', BTNB_DIR_URL . 'build/admin/post.js', [], BTNB_VERSION, true );
 			wp_set_script_translations( 'btn-admin-post', 'button-block', BTNB_DIR_PATH . 'languages' );
@@ -63,19 +64,18 @@ class CPT{
 				'not_found'		=> __( 'Sorry, we couldn\'t find any item you are looking for.', 'button-block' )
 			],
 			'public'				=> false,
-			'show_ui'				=> 'true' !== get_option( 'button_block_option', '' ),
+			'show_ui'				=> ! \BTNB\Options::hideAdminMenu(),
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> false,
 			'show_in_rest'			=> true,
-			'menu_position'			=> 14,
 			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode($menuIcon),	
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'button-block' ],
 			'supports'				=> [ 'title', 'editor' ],
-			'template'				=> [ ['btn/button'] ],
-			'template_lock'			=> 'all'
+			// A new button starts with the Button block; any other block can be added too. The shortcode shows the Button block.
+			'template'				=> [ ['btn/button'] ]
 		]); // Register Post Type
 	}
 
@@ -95,7 +95,8 @@ class CPT{
 		}
 		$post = get_post( $post_id );
 
-		if ( !$post ) {
+		// Only saved buttons (the button-block post type), never the content of another post
+		if ( !$post || $this->post_type !== $post->post_type ) {
 			return '';
 		}
 
@@ -108,7 +109,7 @@ class CPT{
 				return $this->displayContent( $post );
 
 			case 'private':
-				if (current_user_can('read_private_posts')) {
+				if ( current_user_can( 'read_post', $post_id ) ) {
 					return $this->displayContent( $post );
 				}
 				return '';
@@ -127,18 +128,28 @@ class CPT{
 	}
 
 	/**
-	 * Renders the first block from a post's content through wp_kses.
+	 * Renders the post's Button block (btn/button) through wp_kses; any other block in the post is not shown.
 	 *
 	 * @param \WP_Post $post The post object to render.
 	 * @return string The sanitized rendered block HTML.
 	 */
 	function displayContent( $post ){
-		$blocks = parse_blocks( $post->post_content );
+		$button = null;
+		foreach ( parse_blocks( $post->post_content ) as $block ) {
+			if ( 'btn/button' === ( $block['blockName'] ?? '' ) ) {
+				$button = $block;
+				break;
+			}
+		}
+
+		if ( ! $button ) {
+			return '';
+		}
 
 		global $allowedposttags;
 		$allowed_html = wp_parse_args( ['style' => [] ], $allowedposttags );
 
-		return wp_kses( render_block( $blocks[0] ), $allowed_html );
+		return wp_kses( render_block( $button ), $allowed_html );
 	}
 
 	/**
@@ -193,7 +204,7 @@ class CPT{
 	 */
 	function postRowActions( $actions, $post ){
 		if ( $this->post_type === $post->post_type ) {
-			$actions['duplicate'] = '<a href="' . admin_url( "admin.php?action=btnDuplicatePost&_wpnonce=" . wp_create_nonce( 'btnDuplicatePost' ) . "&post={$post->ID}" ) . '">' . esc_html__( 'Duplicate', 'button-block' ) . '</a>';
+			$actions['duplicate'] = '<a href="' . esc_url( admin_url( "admin.php?action=btnDuplicatePost&_wpnonce=" . wp_create_nonce( 'btnDuplicatePost_' . $post->ID ) . "&post={$post->ID}" ) ) . '">' . esc_html__( 'Duplicate', 'button-block' ) . '</a>';
 		}
 
 		return $actions;
@@ -202,28 +213,31 @@ class CPT{
 	/**
 	 * Handles the post duplication admin action.
 	 *
-	 * Verifies nonce and capabilities, then creates a copy of the post and redirects to the editor.
+	 * Verifies the nonce (tied to the button) and capabilities, then creates a draft copy of a saved
+	 * button and redirects to the editor.
 	 *
 	 * @return void Redirects on success, dies on failure.
 	 */
 	function duplicatePost(){
+		$postId = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+
 		if (
-			!wp_verify_nonce(
-				sanitize_text_field( wp_unslash( isset( $_GET['_wpnonce'] ) ? $_GET['_wpnonce'] : null ) ),
-				'btnDuplicatePost'
+			!$postId || !wp_verify_nonce(
+				sanitize_text_field( wp_unslash( isset( $_GET['_wpnonce'] ) ? $_GET['_wpnonce'] : '' ) ),
+				'btnDuplicatePost_' . $postId
 			)
 		) {
 			wp_die( esc_html__( 'Invalid request.', 'button-block' ) );
 		}
 
-		if ( !isset( $_GET['post'] ) || !current_user_can( 'edit_posts') ) {
+		if ( !current_user_can( 'edit_posts') ) {
 			wp_die( esc_html__( 'Permission denied.', 'button-block' ) );
 		}
 
-		$postId = absint( wp_unslash( $_GET['post'] ) );
 		$post = get_post( $postId );
 
-		if ( !$post ) {
+		// Only saved buttons can be duplicated here
+		if ( !$post || $this->post_type !== $post->post_type ) {
 			wp_die( esc_html__( 'Invalid post ID', 'button-block' ) );
 		}
 
@@ -235,7 +249,7 @@ class CPT{
 			/* translators: %s: Title of the post being duplicated. */
 			'post_title' => sprintf( __( '%s (copy)', 'button-block' ), $post->post_title ),
 			'post_content' => $post->post_content,
-			'post_status' => $post->post_status,
+			'post_status' => 'draft', // the copy is reviewed before it is published
 			'post_type' => $post->post_type,
 		];
 
@@ -244,86 +258,5 @@ class CPT{
 		exit;
 	} // Duplicate Button Post
 
-	/**
-	 * Renders the BFCM promotional banner on the CPT list table screen (edit.php?post_type=button-block).
-	 *
-	 * @return void
-	 */
-	public function renderBFCMBannerNotice() {
-		$screen = get_current_screen();
-		if ( ! $screen || 'button-block' !== $screen->post_type || 'edit' !== $screen->base ) {
-			return;
-		}
-
-		// Ends with the sale and hides on Pro sites, like every other promotion (Deal)
-		if ( ! Deal::isActive() ) {
-			return;
-		}
-
-		if ( class_exists( '\BTNBPlugin' ) && \BTNBPlugin::isBFCMPromotionDismissed() ) {
-			return;
-		}
-
-		$nonce = wp_create_nonce( 'btn_dismiss_bfcm' );
-		?>
-		<div class="bPlBFCMBanner btn-cpt-bfcm-banner" id="btnBFCMBanner" data-nonce="<?php echo esc_attr( $nonce ); ?>" style="margin: 16px 20px 16px 0;">
-			<div class="bPlBFCMBrand" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-right: 1px solid #bfdbfe;">
-				<img src="https://ps.w.org/button-block/assets/icon-256x256.png" alt="BUTTON BLOCK" class="bPlBFCMBrandLogo" />
-				<span class="bPlBFCMBrandTitle" style="color: #1d4ed8;">BUTTON BLOCK</span>
-			</div>
-			<div class="bPlBFCMContent">
-				<div class="bPlBFCMHeadingRow">
-					<h3 class="bPlBFCMHeading"><?php esc_html_e( 'Black Friday Sale: Upgrade to Button Block Pro', 'button-block' ); ?></h3>
-					<span class="bPlBFCMBadge">
-						<?php
-						/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-						echo esc_html( sprintf( __( 'Save %s', 'button-block' ), Deal::offText() ) );
-						?>
-					</span>
-				</div>
-				<p class="bPlBFCMDescription">
-					<?php
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					echo wp_kses( sprintf( __( 'Get %s off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block' ), esc_html( Deal::offText() ) ), [ 'br' => [] ] );
-					?>
-				</p>
-				<ul class="bPlBFCMFeatures">
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Popup Content (Video, Audio & Docs)', 'button-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Password & Email Protection', 'button-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Email Lead Generation', 'button-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Custom Download File Name', 'button-block' ); ?></span>
-					</li>
-				</ul>
-			</div>
-			<div class="bPlBFCMActions">
-				<a href="<?php echo esc_url( Deal::url() ); ?>" class="bPlBFCMCtaButton">
-					<?php esc_html_e( 'Unlock PRO Features →', 'button-block' ); ?>
-				</a>
-			</div>
-			<button type="button" class="bPlBFCMDismiss" id="btnBFCMDismissBtn" aria-label="<?php esc_attr_e( 'Dismiss BFCM offer', 'button-block' ); ?>" title="<?php esc_attr_e( 'Dismiss', 'button-block' ); ?>">
-				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16" height="16" fill="currentColor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
-			</button>
-		</div>
-		<?php
-	}
 }
 new CPT();

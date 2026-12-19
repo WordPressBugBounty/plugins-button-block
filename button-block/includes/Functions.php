@@ -61,8 +61,9 @@ class Functions {
 					$attributes[ $key ] = is_string( $value ) ? sanitize_html_class( $value ) : '';
 					break;
 
+				// Custom CSS is printed in a <style> block as written, so only authors who may post unfiltered HTML keep it
 				case 'addCSS':
-					$attributes[ $key ] = is_string( $value ) ? wp_strip_all_tags( $value ) : '';
+					$attributes[ $key ] = is_string( $value ) && $post_id && author_can( $post_id, 'unfiltered_html' ) ? wp_strip_all_tags( $value ) : '';
 					break;
 
 				case 'cPostId':
@@ -167,7 +168,10 @@ class Functions {
 			return array_map( [ __CLASS__, 'sanitizeCssValues' ], $value );
 		}
 		if ( is_string( $value ) ) {
-			return str_replace( [ '<', '>', '{', '}' ], '', wp_strip_all_tags( $value ) );
+			$value = str_replace( [ '<', '>', '{', '}', ';', '\\', '@' ], '', wp_strip_all_tags( $value ) );
+
+			// A value that would load something (url(), image-set(), expression()) is dropped, so styles never start a request from the visitor's browser
+			return preg_match( '/url\s*\(|image-set\s*\(|expression\s*\(|javascript\s*:/i', $value ) ? '' : $value;
 		}
 
 		return is_int( $value ) || is_float( $value ) || is_bool( $value ) || is_null( $value ) ? $value : '';

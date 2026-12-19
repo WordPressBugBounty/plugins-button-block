@@ -13,7 +13,7 @@ if ( ! function_exists( 'btnb_fs' ) ) {
 		if ( !isset( $btnb_fs ) ) {
 			require_once BTNB_DIR_PATH . '/vendor/freemius-lite/start.php';
 
-			$disableAdminMenu = 'true' === get_option( 'button_block_option', 'false' );
+			$disableAdminMenu = \BTNB\Options::hideAdminMenu();
 
 			$btnb_fs = fs_lite_dynamic_init( [
 				'id'					=> '13491',
@@ -31,6 +31,12 @@ if ( ! function_exists( 'btnb_fs' ) ) {
 					] : null
 				]
 			] );
+
+			// When another plugin has loaded the full Freemius SDK, Freemius Lite hands over to it, and
+			// the full SDK would deactivate this plugin when Button Block Pro is activated. Both stay active.
+			if ( method_exists( $btnb_fs, 'add_filter' ) ) {
+				$btnb_fs->add_filter( 'deactivate_on_activation', '__return_false' );
+			}
 		}
 
 		return $btnb_fs;

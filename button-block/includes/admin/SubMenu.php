@@ -24,7 +24,7 @@ class SubMenu {
 	 * @return void
 	 */
 	function adminMenu(){
-		if( 'true' === get_option( 'button_block_option', '' ) ){
+		if( \BTNB\Options::hideAdminMenu() ){
 			add_submenu_page(
 				'tools.php',
 				__('Button Block - bPlugins', 'button-block'),
