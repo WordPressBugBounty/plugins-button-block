@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, multi-functional button, download button, link button, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -38,10 +38,12 @@ Get multi-functional buttons. The Button Block plugin comes up with many useful 
 
 - **Hide Menu**: Hide Button block option from admin menu.
 
+- **Hide on Devices**: On WordPress 7.0 and later, hide the button on desktop, tablet or mobile with the Hide option WordPress gives every block.
+
 
 ### Premium Features of Button Block
 
-- **Button Action**: Use the button as a link or popup trigger.
+- **Popup Action**: Use the button as a popup trigger.
 
 - **rel Attribute**: Add the rel/relation attribute to the anchor link.
 
@@ -52,8 +54,6 @@ Get multi-functional buttons. The Button Block plugin comes up with many useful 
 - **Icon Position**: Set the icon position to the left or right.
 
 - **Tooltip Position**: Choose a different position for the tooltip.
-
-- **Hide on Devices**: Hide on various devices (desktop, tablet, and mobile).
 
 - **Popup Content**: Show Image, Audio, Video, Block Content, Document(.pdf, .doc, .docx, .xls, .xlsx), and Iframe.
 
@@ -138,9 +138,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. Settings
-2. Icons
-3. Tooltips
+1. Settings (the Popup tab, rel, referrer policy, download file name, icon and tooltip position and device toggles are Pro; WordPress 7.0 and later have a built-in Hide option for every block)
+2. Icons (an icon on the right side of the text is Pro)
+3. Tooltips (positions other than top are Pro)
 4. Customized
 5. Popup- Image (Pro)
 6. Popup- Audio (Pro)
@@ -151,6 +151,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.3.1 - 29 Dec 2026 =
+* **Security:** A button's settings now come only from the block itself, so an author can no longer add CSS or change a button's styles by typing its HTML by hand.
+* **Security:** A button saved with Pro no longer renders or prints its popup content, a saved button can't render inside itself, and the dashboard's settings are encoded so stored text can't break out of them.
+* **Fix:** The block no longer crashes on the Widgets screen or in the Customizer, and the Freemius "confirm your email" notice can be closed again.
+* **Fix:** Links with more than one query parameter (&) work again, a duplicated button keeps its backslashes, hiding the admin menu no longer blocks the saved buttons' edit screens, and custom CSS in a saved button ([btn_block]) follows the permissions of the button's author, not the page's.
+* **Fix:** The readme marks the Pro controls in the screenshots and the Pro lines in older changelog entries, and hiding the button by device is no longer sold as Pro, since WordPress 7.0 and later have it built in.
+* **Fix:** Custom CSS keeps child selectors (>) and &, and a button saved in Pro with its icon on the right still shows the icon, and buttons no longer get a stray "align" class.
+* **Improvement:** Freemius Lite SDK updated to 2.3.5; deleting the plugin removes the opt-in data it stored, and the readme names api.freemius.com, used when another plugin's Freemius SDK handles the opt-in.
+* **Improvement:** Built with bpl-tools 3.2.1, which cleans icons, text and colours more strictly; the upgrade notes show an arrow instead of a crown, and the welcome page has a new illustration made for the plugin.
+* **Improvement:** Class names, the shortcode copy button and the tooltip animation use the plugin's own prefix; unused CSS and an unused source file are removed, and the editor no longer loads the wp-api scripts it doesn't use.
+* **Improvement:** The plugin builds from a plain clone with npm ci and the committed package-lock.json, and the readme lists the exact library versions it bundles.
+* **Improvement:** Empty en_US translation files, strings no shipped file uses and an unused icon image are no longer shipped.
 
 = 1.3.0 - 19 Dec 2026 =
 * **New:** "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.
@@ -204,7 +217,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Update:** Only load libraries when needed.
 
 = 1.2.2 - 21 Jul 2025 =
-* **Fix:** Popup issue.
+* **Fix:** Popup issue (Pro).
 
 = 1.2.1 - 20 Jul 2025 =
 * Fix Post Duplicate issue.
@@ -241,11 +254,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Update SDK and Premium Handling
 
 = 1.0.6 - 17 Sep 2023 =
-* Open the popup by clicking on the button.
-* Add rel, and referrer policy attributes.
-* Download file name feature
-* Icon and Tooltip Position
-* Hide on Devices
+* Open the popup by clicking on the button (Pro).
+* Add rel, and referrer policy attributes (Pro).
+* Download file name feature (Pro)
+* Icon and Tooltip Position (Pro)
+* Hide on Devices (Pro)
 
 = 1.0.5 =
 * Add option for ID and CSS
@@ -271,11 +284,15 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 This plugin can connect to the services below. Each one is contacted only after the action described for it; none of them is contacted when the plugin is simply installed and active.
 
-= Usage tracking (bPlugins and Freemius: api.bplugins.com and wp.freemius.com) =
-Optional and off by default. After activation the plugin shows an opt-in screen (Freemius Lite); nothing is sent if you click **Skip**. You can opt out later from the plugin's row on the Plugins screen.
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com, or api.freemius.com) =
+Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
 
-* **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.bplugins.com when it is activated, deactivated or its permissions change.
-* **Data sent:** To wp.freemius.com: your WordPress user's name and email address, the site URL, the plugin slug and version, and the WordPress environment (WordPress and PHP versions, language). To api.bplugins.com: the site URL, WordPress and PHP versions, plugin version, language, site title and an anonymous site identifier.
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address; the site's name, address and language; the WordPress, PHP, plugin and SDK versions; the plugin's slug, Freemius ID and public key; whether the plugin is the premium version and is active; whether the site runs on localhost; an anonymous ID for the site; the address in the site's admin that Freemius sends the administrator back to; and two permission settings (diagnostic info: on; list of plugins and themes: off, and the plugin never sends that list). Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choice, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **Another plugin using Freemius:** if another active plugin on the site uses the full Freemius SDK, that SDK handles this opt-in instead. The opt-in screen and everything above stay the same, except that only after an administrator opts in, your web server sends the same data directly to api.freemius.com instead of api.bplugins.com.
+* **Opting out:** takes effect on the site at once, even if api.bplugins.com cannot be reached. Once an administrator opts out of diagnostic info, the activation and deactivation reports stop.
+* **Deleting the plugin:** removes the opt-in data the SDK stored on the site and sends nothing.
+* **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
 * **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
 
@@ -317,8 +334,8 @@ The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded
 The compiled JavaScript and CSS in `build/` are made from the human-readable source in `src/`. The source is not in the plugin zip; it is in the public repository.
 
 * **Repository:** https://github.com/bPlugins/button-block-wp (releases from 1.3.0 on are tagged with their version number)
-* **Shared library:** https://github.com/bPlugins/bpl-tools (tag v3.0.0), placed next to the plugin folder as `bpl-tools`
-* **Build:** `npm install`, then `npm run build`, run in the plugin folder.
+* **Shared library:** https://github.com/bPlugins/bpl-tools (tag v3.2.1), placed next to the plugin folder as `bpl-tools`
+* **Build:** `npm ci` (installs the exact versions in `package-lock.json`), then `npm run build`, run in the plugin folder.
 
 
 == Third-Party Libraries ==
@@ -337,13 +354,13 @@ This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 * **License:** MIT – https://github.com/michalsnik/aos/blob/master/LICENSE
 * **Purpose:** Provides scroll-driven entry animations for button block elements. 2.3.4 is the latest stable release; the 3.0 line is still a beta. Loaded from the plugin's own files.
 
-= Freemius Lite SDK 2.3.2 =
+= Freemius Lite SDK 2.3.5 =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Provides an opt-in consent form for usage tracking. No data is sent before explicit user consent; see "Usage tracking" under External services.
 
-= bpl-tools 3.0.0 =
+= bpl-tools 3.2.1 =
 * **Source / GitHub:** https://github.com/bPlugins/bpl-tools
 * **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose:** Shared library providing the admin dashboard components and common block editor controls. The outside services it can use are listed under External services.
@@ -353,12 +370,12 @@ This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 * **License:** MIT (Bootstrap Icons) and ISC (Lucide)
 * **Purpose:** SVG icons in the block's icon picker, bundled through bpl-tools (`build/bpl-icons-*.js`).
 
-= React Router 7.18.7 =
+= React Router 7.18.8 =
 * **GitHub:** https://github.com/remix-run/react-router
 * **License:** MIT
 * **Purpose:** Page navigation in the plugin's admin dashboard (bundled in `build/admin/dashboard.js`).
 
-= Immer 11.2.14 =
+= Immer 11.2.26 =
 * **GitHub:** https://github.com/immerjs/immer
 * **License:** MIT
 * **Purpose:** Updates block settings in the editor (bundled in `build/index.js`).

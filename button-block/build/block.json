@@ -4,7 +4,7 @@
   "name": "btn/button",
   "title": "Button",
   "description": "Implement multi-functional button.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "category": "widgets",
   "keywords": [
     "multi-functional button",
@@ -15,8 +15,7 @@
   "textdomain": "button-block",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "cPostId": {
       "type": "number",
@@ -200,9 +199,7 @@
   },
   "editorScript": [
     "file:./index.js",
-    "btnb-aos",
-    "wp-api",
-    "wp-api-request"
+    "btnb-aos"
   ],
   "editorStyle": [
     "file:./index.css",

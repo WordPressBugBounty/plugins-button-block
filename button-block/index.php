@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Button Block
  * Description: Implement multi-functional button
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3 or later
@@ -38,10 +38,9 @@ $btnb_pro_is_active = static function () {
 };
 
 if ( ! function_exists( 'btnb_fs' ) && ! $btnb_pro_is_active() ) {
-	define( 'BTNB_VERSION', '1.3.0' );
+	define( 'BTNB_VERSION', '1.3.1' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BTNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-	define( 'BTNB_HAS_PRO', false );
 
 	// Before the Freemius Lite config, which reads the admin menu setting
 	require_once BTNB_DIR_PATH . 'includes/Options.php';
@@ -214,7 +213,7 @@ if ( ! function_exists( 'btnb_fs' ) && ! $btnb_pro_is_active() ) {
 					'googleFontsNonce' => wp_create_nonce( 'btnbSaveGoogleFonts' ),
 					'hideAdminMenu' => \BTNB\Options::hideAdminMenu(),
 					'adminMenuNonce' => wp_create_nonce( 'btnbSaveAdminMenu' )
-				] ) ); ?>'
+				], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 			></div>
 		<?php }
 	}

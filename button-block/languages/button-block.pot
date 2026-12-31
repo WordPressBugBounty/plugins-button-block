@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Button Block 1.3.0\n"
+"Project-Id-Version: Button Block 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/button-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T14:37:05+00:00\n"
+"POT-Creation-Date: 2026-12-31T05:30:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: button-block\n"
@@ -96,6 +96,26 @@ msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee."
+msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
@@ -230,26 +250,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Plugin from bPlugins"
 msgstr ""
 
@@ -325,6 +325,28 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "View & Install"
+msgstr ""
+
+#. %s: Number of active installations, e.g. 20k.
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Active"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Made by bPlugins"
 msgstr ""
 
@@ -396,28 +418,6 @@ msgstr ""
 #: build/admin/dashboard.js:1
 #, js-format
 msgid "%s out of 5"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Activate in Plugins"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "View & Install"
-msgstr ""
-
-#. %s: Number of active installations, e.g. 20k.
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-#, js-format
-msgid "%s+ active installs"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Active"
 msgstr ""
 
 #: build/index.js:1
@@ -605,6 +605,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Buy Now"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "No plans available right now."
 msgstr ""
 
@@ -621,6 +626,26 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "/yr"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
 #: build/index.js:1
@@ -748,11 +773,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Settings"
 msgstr ""
 
@@ -770,42 +790,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Data deletion is enabled"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Your data is protected"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "All plugin data will be permanently removed if the plugin is uninstalled."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Release Notes(Changelog)..."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Getting Started"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
 #. %s: Getting started tab label.
@@ -833,6 +818,21 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
 #: build/index.js:1
@@ -907,6 +907,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Plugin active"
 msgstr ""
 
@@ -931,11 +936,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Watch quick start · 2 min"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Free Plan"
 msgstr ""
 
@@ -952,6 +952,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+msgid "Options"
 msgstr ""
 
 #: build/index.js:1
@@ -993,6 +997,18 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
 msgstr ""
 
 #: build/index.js:1
@@ -1060,11 +1076,30 @@ msgid "Space:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Sides"
+msgstr ""
+
+#: build/index.js:1
 msgid "Vertical, Horizontal"
 msgstr ""
 
 #: build/index.js:1
 msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:204
+#: build/admin/post.js:1
+msgid "Copy To Clipboard"
 msgstr ""
 
 #: build/index.js:1
@@ -1112,49 +1147,11 @@ msgid "Loading..."
 msgstr ""
 
 #: build/index.js:1
-msgid "Choose"
-msgstr ""
-
-#: build/index.js:1
-msgid "Paste or type a image URL"
-msgstr ""
-
-#. %s: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload %s"
-msgstr ""
-
-#. 1: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload a %1$s or paste/write %1$s url to get started."
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Or"
-msgstr ""
-
-#: build/index.js:1
-msgid "URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Apply"
-msgstr ""
-
-#: build/index.js:1
-msgid "Edit Image:"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enter URL"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:207
+#: includes/admin/CPT.php:232
 msgid "Duplicate"
 msgstr ""
 
@@ -1215,6 +1212,14 @@ msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
 #: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
 msgid "Load Google Font"
 msgstr ""
 
@@ -1248,14 +1253,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Typography:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Font Family:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search Font"
 msgstr ""
 
 #: build/index.js:1
@@ -1304,18 +1301,67 @@ msgid "Oblique"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/post.js:1
-msgid "Copied Successfully!"
+msgid "Primary"
 msgstr ""
 
 #: build/index.js:1
-msgid "Copy the shortcode and use it anywhere."
+msgid "Buttons, links, active states"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:179
-#: build/admin/post.js:1
-msgid "Copy To Clipboard"
+msgid "Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Primary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Titles and headings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Muted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/index.js:1
+msgid "Surface"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/index.js:1
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/index.js:1
@@ -1654,7 +1700,7 @@ msgid "Source"
 msgstr ""
 
 #: build/index.js:1
-msgid "Available in Pro: popup action, password, email and login protection, custom link relation, referrer policy, custom download file name, icon position, tooltip position and device visibility."
+msgid "Available in Pro: popup action, password, email and login protection, custom link relation, referrer policy, custom download file name, icon position and tooltip position."
 msgstr ""
 
 #: build/index.js:1
@@ -1914,11 +1960,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Hide the button on desktop, tablet, or mobile."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "See All Demos"
 msgstr ""
 
@@ -2028,7 +2069,7 @@ msgid "Use the design controls to customize hover states, custom shadows, and an
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:163
+#: includes/admin/CPT.php:188
 #: build/admin/dashboard.js:1
 msgid "ShortCode"
 msgstr ""
@@ -2088,7 +2129,7 @@ msgstr ""
 #: includes/admin/CPT.php:56
 #: includes/admin/CPT.php:57
 #: includes/admin/SubMenu.php:31
-#: index.php:209
+#: index.php:208
 msgid "Button Block"
 msgstr ""
 
@@ -2112,7 +2153,7 @@ msgid "Help & Demos - Button Block"
 msgstr ""
 
 #: includes/admin/AdminMenu.php:32
-#: index.php:125
+#: index.php:124
 msgid "Help & Demos"
 msgstr ""
 
@@ -2144,29 +2185,29 @@ msgstr ""
 msgid "Sorry, we couldn't find any item you are looking for."
 msgstr ""
 
-#: includes/admin/CPT.php:164
+#: includes/admin/CPT.php:189
 msgid "Date"
 msgstr ""
 
-#: includes/admin/CPT.php:230
+#: includes/admin/CPT.php:255
 msgid "Invalid request."
 msgstr ""
 
-#: includes/admin/CPT.php:234
-#: includes/Options.php:150
+#: includes/admin/CPT.php:259
+#: includes/Options.php:151
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/CPT.php:241
+#: includes/admin/CPT.php:266
 msgid "Invalid post ID"
 msgstr ""
 
-#: includes/admin/CPT.php:245
+#: includes/admin/CPT.php:270
 msgid "You do not have permission to duplicate this post."
 msgstr ""
 
 #. translators: %s: Title of the post being duplicated.
-#: includes/admin/CPT.php:250
+#: includes/admin/CPT.php:275
 #, php-format
 msgid "%s (copy)"
 msgstr ""
@@ -2175,27 +2216,27 @@ msgstr ""
 msgid "Button Block - bPlugins"
 msgstr ""
 
-#: includes/Options.php:169
+#: includes/Options.php:170
 msgid "All plugin data will be deleted when uninstalled."
 msgstr ""
 
-#: includes/Options.php:170
+#: includes/Options.php:171
 msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
-#: includes/Options.php:187
+#: includes/Options.php:188
 msgid "Google Fonts are on. Fonts chosen in the buttons now load from Google."
 msgstr ""
 
-#: includes/Options.php:188
+#: includes/Options.php:189
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
-#: includes/Options.php:207
+#: includes/Options.php:208
 msgid "The menu is hidden. Button Block is now under Tools."
 msgstr ""
 
-#: includes/Options.php:208
+#: includes/Options.php:209
 msgid "The Button Block menu is shown again."
 msgstr ""
 

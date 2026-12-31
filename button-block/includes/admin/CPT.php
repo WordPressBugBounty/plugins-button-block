@@ -64,7 +64,9 @@ class CPT{
 				'not_found'		=> __( 'Sorry, we couldn\'t find any item you are looking for.', 'button-block' )
 			],
 			'public'				=> false,
-			'show_ui'				=> ! \BTNB\Options::hideAdminMenu(),
+			// "Hide from the admin menu" only hides the menu: the list and edit screens stay open for the links that point to them
+			'show_ui'				=> true,
+			'show_in_menu'			=> ! \BTNB\Options::hideAdminMenu(),
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> false,
 			'show_in_rest'			=> true,
@@ -130,12 +132,18 @@ class CPT{
 	/**
 	 * Renders the post's Button block (btn/button) through wp_kses; any other block in the post is not shown.
 	 *
-	 * @param \WP_Post $post The post object to render.
+	 * @param \WP_Post $savedButton The saved button (button-block post) to render.
 	 * @return string The sanitized rendered block HTML.
 	 */
-	function displayContent( $post ){
+	function displayContent( $savedButton ){
+		// A saved button is never rendered inside itself, however its own shortcode got into it
+		static $rendering = [];
+		if ( isset( $rendering[ $savedButton->ID ] ) ) {
+			return '';
+		}
+
 		$button = null;
-		foreach ( parse_blocks( $post->post_content ) as $block ) {
+		foreach ( parse_blocks( $savedButton->post_content ) as $block ) {
 			if ( 'btn/button' === ( $block['blockName'] ?? '' ) ) {
 				$button = $block;
 				break;
@@ -146,10 +154,27 @@ class CPT{
 			return '';
 		}
 
+		// render.php prints the button's settings in a JSON script tag (type="application/json", class="btnbAttributes"),
+		// which the view script needs. Only the tag is allowed back; its content is the encoded JSON render.php wrote.
 		global $allowedposttags;
-		$allowed_html = wp_parse_args( ['style' => [] ], $allowedposttags );
+		$allowed_html = wp_parse_args( [
+			'style'		=> [],
+			'script'	=> [ 'type' => true, 'class' => true ],
+		], $allowedposttags );
 
-		return wp_kses( render_block( $button ), $allowed_html );
+		// render.php checks what the author of the post holding the block may do (get_the_ID()). Here that is this saved
+		// button, not the page the shortcode sits on, so the global post points at it while the button renders.
+		global $post;
+		$hostPost = $post;
+		$post = $savedButton; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below
+
+		$rendering[ $savedButton->ID ] = true;
+		$html = wp_kses( render_block( $button ), $allowed_html );
+		unset( $rendering[ $savedButton->ID ] );
+
+		$post = $hostPost; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the page's own post again
+
+		return $html;
 	}
 
 	/**
@@ -174,8 +199,8 @@ class CPT{
 	 */
 	function manageBTNPostsCustomColumns( $column_name, $post_ID ) {
 		if ( 'shortcode' === $column_name ) {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[btn_block id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+			echo '<div class="btnbAdminShortcode" id="btnbAdminShortcode-' . esc_attr( $post_ID ) . '">
+				<input value="[btn_block id=' . esc_attr( $post_ID ) . ']" onclick="btnbCopyShortcode(\'' . esc_attr( $post_ID ) . '\')">
 				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'button-block' ) . '</span>
 			</div>';
 		}
@@ -253,7 +278,8 @@ class CPT{
 			'post_type' => $post->post_type,
 		];
 
-		$newPostId = wp_insert_post( $newPost );
+		// wp_insert_post() unslashes what it gets, so slash the copy first or the backslashes in the blocks are lost
+		$newPostId = wp_insert_post( wp_slash( $newPost ) );
 		wp_safe_redirect( admin_url( "post.php?action=edit&post={$newPostId}" ) );
 		exit;
 	} // Duplicate Button Post

@@ -93,7 +93,8 @@ class Options {
 		update_option( self::OPTION, $options );
 
 		// The old rows stay for now, so going back to an earlier version keeps these settings.
-		// This version reads only btnbOptions; uninstall.php deletes the old rows with the rest.
+		// This version reads only btnbOptions; the uninstall cleanup deletes the old rows with the rest (uninstall.php in
+		// Button Block, includes/Uninstall.php in Button Block Pro).
 
 		return $options;
 	}
